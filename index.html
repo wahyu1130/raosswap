@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RaosSwap</title>
+<style>
+body{background:#0b1020;color:white;font-family:Arial;padding:20px}
+.card{max-width:450px;margin:40px auto;background:#151c30;padding:25px;border-radius:20px}
+h1{color:#8b9cff}
+input{width:90%;padding:15px;background:#202a40;color:white;border:1px solid #34415e;border-radius:12px;margin-top:10px}
+button{width:100%;padding:15px;margin-top:20px;background:#6978ff;color:white;border:0;border-radius:12px;font-weight:bold}
+p{color:#aaa}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>RaosSwap</h1>
+<p>A simple swap demo interface</p>
+<p>You pay (ETH demo)</p>
+<input id="amount" type="number" placeholder="0.00">
+<p>You receive (USDC demo)</p>
+<input id="output" readonly placeholder="0.00">
+<button onclick="swap()">Preview Swap</button>
+<p id="result"></p>
+<p>Demo only. No real transaction.</p>
+</div>
+<script>
+function swap(){
+let a=document.getElementById('amount').value;
+if(!a||a<=0){document.getElementById('result').innerText='Enter amount';return;}
+document.getElementById('output').value=(a*2000).toFixed(2);
+document.getElementById('result').innerText='Demo quote only. No tokens exchanged.';
+}
+</script>
+</body>
+</html>
